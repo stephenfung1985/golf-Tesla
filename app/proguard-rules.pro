@@ -1,0 +1,4 @@
+-keep class com.golf7.teslahmi.** { *; }
+-keep class com.amap.api.** { *; }
+-keep class com.autonavi.** { *; }
+-keep class com.google.android.filament.** { *; }
