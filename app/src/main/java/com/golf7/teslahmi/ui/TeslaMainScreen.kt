@@ -112,7 +112,7 @@ fun TeslaMainScreen(
                     onSubmitAiText = onSubmitAiText
                 )
 
-                AnimatedVisibility(
+                androidx.compose.animation.AnimatedVisibility(
                     visible = state.toastMessage != null,
                     enter = fadeIn(),
                     exit = fadeOut(),

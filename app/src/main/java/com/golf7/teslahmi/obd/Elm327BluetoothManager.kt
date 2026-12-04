@@ -117,8 +117,9 @@ class Elm327BluetoothManager(private val context: Context) {
 
                     // 基于空气流量 MAF 计算汽油车瞬时百公里油耗 (空燃比 14.7, 汽油密度 ~745g/L)
                     val lPerHour = (maf / 14.7f / 745f) * 3600f
-                    val instantL100 = if (speed >= 5) {
-                        ((lPerHour / speed) * 100f).coerceIn(0f, 35f)
+                    val speedVal = speed ?: 0
+                    val instantL100 = if (speedVal >= 5) {
+                        ((lPerHour / speedVal) * 100f).coerceIn(0f, 35f)
                     } else {
                         0f
                     }
@@ -170,7 +171,7 @@ class Elm327BluetoothManager(private val context: Context) {
     }
 
     private fun sendCommand(output: OutputStream, input: InputStream, cmd: String, waitMs: Long): String {
-        output.write("$cmd".toByteArray(Charsets.US_ASCII))
+        output.write("$cmd\r".toByteArray(Charsets.US_ASCII))
         output.flush()
         Thread.sleep(waitMs)
 
@@ -189,8 +190,7 @@ class Elm327BluetoothManager(private val context: Context) {
                 Thread.sleep(15)
             }
         }
-        return sb.toString().replace("", "").replace("
-", "").replace(">", "").trim()
+        return sb.toString().replace("\r", "").replace("\n", "").replace(">", "").trim()
     }
 
     private fun extractHexBytes(raw: String, header: String): List<Int>? {
@@ -234,7 +234,7 @@ class Elm327BluetoothManager(private val context: Context) {
     }
 
     private fun parseVoltage(raw: String): Float? {
-        val match = Regex("([0-9]+\.[0-9]+)").find(raw)
+        val match = Regex("""([0-9]+\.[0-9]+)""").find(raw)
         return match?.groupValues?.getOrNull(1)?.toFloatOrNull()
     }
 }

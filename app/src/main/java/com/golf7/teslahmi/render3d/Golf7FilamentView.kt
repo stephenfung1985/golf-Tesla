@@ -152,8 +152,8 @@ private class FilamentSceneHolder(private val context: Context) {
     }
 
     fun updateCarBodyColor(color: Color) {
-        val asset = modelViewer?.asset ?: return
-        asset.materialInstances.forEach { mat ->
+        val instance = modelViewer?.asset?.instance ?: return
+        instance.materialInstances.forEach { mat ->
             if (mat.name == "CarBody") {
                 runCatching {
                     mat.setParameter("baseColorFactor", color.red, color.green, color.blue, 1.0f)
